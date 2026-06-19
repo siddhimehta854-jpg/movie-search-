@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🎬 MovieFinder</div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                placeholder="Search movies..."
+                id="searchInput"
+            >
+            <button id="searchBtn">Search</button>
+            <button id="voiceSearchBtn" class="voice-btn">🎙️ Voice</button>
+            <button class="theme-toggle" id="themeToggle">☀️ Light</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="top-section">
+            <h2 class="section-title">Popular Movies</h2>
+            <div class="movies-grid" id="moviesGrid"></div>
+        </section>
+
+        <section class="ai-dashboard">
+            <div class="panel panel-large">
+                <div class="panel-header">
+                    <h3>AI Movie Recommendation Engine</h3>
+                </div>
+                <div class="controls">
+                    <select id="genreSelect">
+                        <option>Action</option>
+                        <option>Sci-Fi</option>
+                        <option>Drama</option>
+                        <option>Romance</option>
+                        <option>Comedy</option>
+                        <option>Horror</option>
+                    </select>
+                    <select id="moodSelect">
+                        <option>Exciting</option>
+                        <option>Emotional</option>
+                        <option>Happy</option>
+                        <option>Mind-Bending</option>
+                        <option>Romantic</option>
+                    </select>
+                    <select id="timeSelect">
+                        <option>Under 1 hour</option>
+                        <option>1-2 hours</option>
+                        <option>2+ hours</option>
+                    </select>
+                    <button id="recommendBtn">Generate Picks</button>
+                </div>
+                <div class="recommendation-results" id="recommendationResults"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>AI Movie Summary Generator</h3>
+                </div>
+                <div class="controls controls-stack">
+                    <select id="summaryMovieSelect"></select>
+                    <div class="toggle-group">
+                        <button class="summary-mode active" data-mode="spoiler-free">Spoiler-Free</button>
+                        <button class="summary-mode" data-mode="detailed">Detailed</button>
+                    </div>
+                    <button id="summaryBtn">Generate 30-sec Summary</button>
+                </div>
+                <p class="summary-text" id="summaryText"></p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>AI Review Analyzer</h3>
+                </div>
+                <div class="controls controls-stack">
+                    <select id="reviewMovieSelect"></select>
+                    <button id="analyzeBtn">Analyze Reviews</button>
+                </div>
+                <div class="sentiment-box">
+                    <div class="sentiment-score" id="sentimentScore">93% Positive</div>
+                    <div class="sentiment-bar">
+                        <span id="sentimentFill"></span>
+                    </div>
+                </div>
+                <div class="pros-cons">
+                    <div>
+                        <h4>Loved</h4>
+                        <ul id="prosList"></ul>
+                    </div>
+                    <div>
+                        <h4>Concerns</h4>
+                        <ul id="consList"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-wide">
+                <div class="panel-header">
+                    <h3>Mood-Based Discovery</h3>
+                </div>
+                <div class="mood-buttons">
+                    <button data-mood="Happy">😊 Happy</button>
+                    <button data-mood="Emotional">😢 Emotional</button>
+                    <button data-mood="Exciting">🔥 Exciting</button>
+                    <button data-mood="Mind-Bending">🤯 Mind-Bending</button>
+                    <button data-mood="Romantic">💖 Romantic</button>
+                </div>
+                <div class="mood-results" id="moodResults"></div>
+            </div>
+
+            <div class="panel panel-wide">
+                <div class="panel-header">
+                    <h3>Smart Watchlist</h3>
+                </div>
+                <div class="watchlist-predictor">
+                    <p id="watchlistText"></p>
+                    <button id="predictBtn">Predict Next Watch</button>
+                </div>
+            </div>
+
+            <div class="panel panel-wide">
+                <div class="panel-header">
+                    <h3>Interactive Movie Universe Map</h3>
+                </div>
+                <div class="universe-map">
+                    <div class="node main-node">Interstellar</div>
+                    <div class="connector"></div>
+                    <div class="node">Inception</div>
+                    <div class="connector"></div>
+                    <div class="node">Tenet</div>
+                </div>
+                <div class="map-tags">
+                    <span>Director</span>
+                    <span>Genre</span>
+                    <span>Cast</span>
+                    <span>Themes</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Hidden Gems Finder</h3>
+                </div>
+                <div class="hidden-gems" id="hiddenGems"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Personal Movie Statistics</h3>
+                </div>
+                <div class="stats-grid">
+                    <div>
+                        <small>Movies Watched</small>
+                        <strong>124</strong>
+                    </div>
+                    <div>
+                        <small>Favorite Genre</small>
+                        <strong>Sci-Fi</strong>
+                    </div>
+                    <div>
+                        <small>Average Rating</small>
+                        <strong>8.4/10</strong>
+                    </div>
+                    <div>
+                        <small>Total Watch Time</small>
+                        <strong>267 hrs</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-wide">
+                <div class="panel-header">
+                    <h3>Roast My Movie Taste</h3>
+                </div>
+                <button id="roastBtn">Roast My Taste</button>
+                <p class="roast-text" id="roastText"></p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modalPoster" src="https://via.placeholder.com/300x450" alt="Movie Poster">
+                <div class="movie-details">
+                    <h2 id="modalTitle">Interstellar</h2>
+                    <p id="modalRating"><strong>Rating:</strong> ⭐ 8.7</p>
+                    <p id="modalYear"><strong>Release Year:</strong> 2014</p>
+                    <p id="modalOverview"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
